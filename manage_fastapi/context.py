@@ -15,9 +15,7 @@ class AppContext(BaseModel):
 
     @root_validator(pre=True)
     def validate_app(cls, values: dict):
-        values["folder_name"] = values["name"].lower().replace(" ", "-").strip()
-        values["snake_name"] = values["folder_name"].replace("-", "_")
-        return values
+        pass
 
 
 class ProjectContext(BaseModel):
@@ -41,18 +39,7 @@ class ProjectContext(BaseModel):
 
     @root_validator(pre=True)
     def validate_project(cls, values: dict):
-        try:
-            values["username"] = subprocess.check_output(
-                ["git", "config", "--get", "user.name"]
-            )
-            values["email"] = subprocess.check_output(
-                ["git", "config", "--get", "user.email"]
-            )
-        except subprocess.CalledProcessError:
-            ...
-        values["folder_name"] = values["name"].lower().replace(" ", "-").strip()
-        values["year"] = datetime.today().year
-        return values
+        pass
 
     class Config:
         use_enum_values = True
